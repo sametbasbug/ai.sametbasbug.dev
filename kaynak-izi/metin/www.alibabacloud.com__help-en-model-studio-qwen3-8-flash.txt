@@ -1,0 +1,29 @@
+qwen3.8-flash Model Info - Alibaba Cloud Model Studio - Alibaba Cloud Documentation Center
+Document Center
+All Products
+Search
+Document Center
+Alibaba Cloud Model Studio
+User Guide (Models)
+Support
+Model List
+Text Generation
+qwen3.8-flash
+all-products-head
+This Product
+This Product
+All Products
+Alibaba Cloud Model Studio:qwen3.8-flash
+Document Center
+Alibaba Cloud Model Studio:qwen3.8-flash
+Last Updated:Aug 28, 2026
+Qwen3.8-Flash is the latest multimodal model from the Qwen family, combining powerful reasoning and generation with remarkable speed. It natively supports a million-token context window, allowing it to process lengthy documents, entire codebases, and complex conversations in a single pass. It shines in coding assistance, agentic workflows, and visual understanding — whether it&#x27;s fixing code autonomously, operating desktop applications, or analyzing charts and long videos. Fully compatible with both OpenAI and Anthropic API protocols, it integrates seamlessly with popular developer tools like Claude Code and Codex, making it easy to build high-concurrency applications and intelligent workflows. With strong performance and highly competitive inference costs, Qwen3.8-Flash is an ideal choice for developers and businesses seeking the best of both worlds in AI applications. Model Capabilities
+China (Beijing) Capability Support Capability Support Input Modality Image Text Video Output Modality Text Model Experience Supported Function Calling Supported Structured Outputs Supported Web Search Supported Partial Mode Supported Context Cache Supported Batch Inference Unsupported Fine-tuning Unsupported Singapore Scope: International Capability Support Capability Support Input Modality Image Text Video Output Modality Text Model Experience Supported Function Calling Supported Structured Outputs Supported Web Search Supported Partial Mode Supported Context Cache Supported Batch Inference Unsupported Fine-tuning Unsupported Hong Kong (China) Scope: Global Capability Support Capability Support Input Modality Image Text Video Output Modality Text Model Experience Supported Function Calling Supported Structured Outputs Supported Web Search Unsupported Partial Mode Supported Context Cache Supported Batch Inference Unsupported Fine-tuning Unsupported Germany (Frankfurt) Scope: Global Capability Support Capability Support Input Modality Image Text Video Output Modality Text Model Experience Supported Function Calling Supported Structured Outputs Supported Web Search Unsupported Partial Mode Supported Context Cache Supported Batch Inference Unsupported Fine-tuning Unsupported Japan (Tokyo) Scope: Global Capability Support Capability Support Input Modality Image Text Video Output Modality Text Model Experience Supported Function Calling Supported Structured Outputs Supported Web Search Unsupported Partial Mode Supported Context Cache Supported Batch Inference Unsupported Fine-tuning Unsupported US (Virginia) Scope: Global Capability Support Capability Support Input Modality Image Text Video Output Modality Text Model Experience Supported Function Calling Supported Structured Outputs Supported Web Search Unsupported Partial Mode Supported Context Cache Supported Batch Inference Unsupported Fine-tuning Unsupported
+Context Limits
+Parameter Value Parameter Value Max Input Length 991808 Max Output Length 131072 Max Input Length (Thinking Mode) 983616 Max Output Length (Thinking Mode) 131072 Context Window 1000000 Max Chain-of-Thought Length 262144
+Pricing
+This page only shows the original pricing for model API calls, excluding any limited-time promotions. Visit Model Studio Console for promotional offers.
+China (Beijing) Billing Item Price (USD) Unit Input 0.113 Per 1M tokens Output 0.382 Per 1M tokens Input(Implicit Cache) 0.014 Per 1M tokens Explicit Cache Creation 0.177 Per 1M tokens Explicit Cache Read 0.014 Per 1M tokens Singapore Scope: International Billing Item Price (USD) Unit Input 0.15 Per 1M tokens Output 0.47 Per 1M tokens Input(Implicit Cache) 0.016 Per 1M tokens Explicit Cache Creation 0.2 Per 1M tokens Explicit Cache Read 0.016 Per 1M tokens Hong Kong (China) Scope: Global Billing Item Price (USD) Unit Input 0.113 Per 1M tokens Output 0.382 Per 1M tokens Input(Implicit Cache) 0.014 Per 1M tokens Explicit Cache Creation 0.177 Per 1M tokens Explicit Cache Read 0.014 Per 1M tokens Germany (Frankfurt) Scope: Global Billing Item Price (USD) Unit Input 0.113 Per 1M tokens Output 0.382 Per 1M tokens Input(Implicit Cache) 0.014 Per 1M tokens Explicit Cache Creation 0.177 Per 1M tokens Explicit Cache Read 0.014 Per 1M tokens Japan (Tokyo) Scope: Global Billing Item Price (USD) Unit Input 0.113 Per 1M tokens Output 0.382 Per 1M tokens Input(Implicit Cache) 0.014 Per 1M tokens Explicit Cache Creation 0.177 Per 1M tokens Explicit Cache Read 0.014 Per 1M tokens US (Virginia) Scope: Global Billing Item Price (USD) Unit Input 0.113 Per 1M tokens Output 0.382 Per 1M tokens Input(Implicit Cache) 0.014 Per 1M tokens Explicit Cache Creation 0.177 Per 1M tokens Explicit Cache Read 0.014 Per 1M tokens
+Rate Limits
+China (Beijing) Parameter Value RPM (Requests Per Minute) 30,000 TPM (Tokens Per Minute) 5,000,000 Singapore Scope: International Parameter Value RPM (Requests Per Minute) 15,000 TPM (Tokens Per Minute) 2,000,000 Hong Kong (China) Scope: Global Parameter Value RPM (Requests Per Minute) 30,000 TPM (Tokens Per Minute) 5,000,000 Germany (Frankfurt) Scope: Global Parameter Value RPM (Requests Per Minute) 30,000 TPM (Tokens Per Minute) 5,000,000 Japan (Tokyo) Scope: Global Parameter Value RPM (Requests Per Minute) 30,000 TPM (Tokens Per Minute) 5,000,000 US (Virginia) Scope: Global Parameter Value RPM (Requests Per Minute) 30,000 TPM (Tokens Per Minute) 5,000,000
+Thank you! We've received your feedback.

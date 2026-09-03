@@ -2,39 +2,67 @@ import type { Model } from "./types";
 
 const ANTHROPIC_SRC = {
   url: "https://platform.claude.com/docs/en/about-claude/models/overview",
-  verifiedAt: "2026-07-25",
+  verifiedAt: "2026-09-03",
 };
-const OPENAI_SRC = {
-  url: "https://developers.openai.com/api/docs/pricing",
-  verifiedAt: "2026-07-25",
+const ANTHROPIC_FABLE_51_SRC = {
+  url: "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+  verifiedAt: "2026-09-03",
 };
+const OPENAI_MODEL_SRC = (model: string) => ({
+  url: `https://developers.openai.com/api/docs/models/${model}`,
+  verifiedAt: "2026-09-03",
+});
 const GOOGLE_SRC = {
   url: "https://ai.google.dev/gemini-api/docs/pricing",
-  verifiedAt: "2026-07-25",
+  verifiedAt: "2026-09-03",
+};
+const GOOGLE_38_SRC = {
+  url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber",
+  verifiedAt: "2026-09-03",
 };
 const XAI_SRC = {
   url: "https://docs.x.ai/docs/pricing",
-  verifiedAt: "2026-07-25",
+  verifiedAt: "2026-09-03",
+};
+const XAI_46_SRC = {
+  url: "https://docs.x.ai/developers/models/grok-4.6",
+  verifiedAt: "2026-09-03",
 };
 const DEEPSEEK_SRC = {
   url: "https://api-docs.deepseek.com/quick_start/pricing",
-  verifiedAt: "2026-07-25",
+  verifiedAt: "2026-09-03",
 };
 const MISTRAL_LARGE_SRC = {
   url: "https://docs.mistral.ai/models/model-cards/mistral-large-3-25-12",
-  verifiedAt: "2026-07-25",
+  verifiedAt: "2026-09-03",
 };
 const MISTRAL_SMALL_SRC = {
   url: "https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03",
-  verifiedAt: "2026-07-25",
+  verifiedAt: "2026-09-03",
 };
 const ALIBABA_SRC = {
   url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-  verifiedAt: "2026-07-25",
+  verifiedAt: "2026-09-03",
+};
+const QWEN_38_MAX_SRC = {
+  url: "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+  verifiedAt: "2026-09-03",
+};
+const QWEN_38_FLASH_SRC = {
+  url: "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash",
+  verifiedAt: "2026-09-03",
+};
+const ZAI_PRICING_SRC = {
+  url: "https://docs.z.ai/guides/overview/pricing",
+  verifiedAt: "2026-09-03",
+};
+const NVIDIA_NEMOTRON_35_SRC = {
+  url: "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard",
+  verifiedAt: "2026-09-03",
 };
 const META_SRC = {
-  url: "https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/",
-  verifiedAt: "2026-07-25",
+  url: "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/MODEL_CARD.md",
+  verifiedAt: "2026-09-03",
 };
 
 /**
@@ -44,7 +72,7 @@ const META_SRC = {
  */
 const AWS_NOVA2_SRC = {
   url: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html",
-  verifiedAt: "2026-07-26",
+  verifiedAt: "2026-09-03",
 };
 const AWS_NOVA1_SRC = {
   url: "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html",
@@ -52,21 +80,63 @@ const AWS_NOVA1_SRC = {
 };
 
 const PHI_VISION_SRC = {
-  url: "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B",
-  verifiedAt: "2026-07-26",
+  url: "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B/raw/main/README.md",
+  verifiedAt: "2026-09-03",
 };
 const PHI_SRC = {
-  url: "https://huggingface.co/microsoft/phi-4",
-  verifiedAt: "2026-07-26",
+  url: "https://huggingface.co/microsoft/phi-4/raw/main/README.md",
+  verifiedAt: "2026-09-03",
 };
 
 const KUMRU_SRC = {
-  url: "https://medium.com/vngrs/kumru-llm-34d1628cfd93",
-  verifiedAt: "2026-07-25",
+  url: "https://huggingface.co/vngrs-ai/Kumru-2B/raw/main/README.md",
+  verifiedAt: "2026-09-03",
 };
 
 export const models: Model[] = [
   // ---------------------------------------------------------------- Anthropic
+  {
+    slug: "claude-fable-5-1",
+    name: "Claude Fable 5.1",
+    providerId: "anthropic",
+    apiId: "claude-fable-5-1",
+    license: "kapali",
+    contextWindow: 1_000_000,
+    maxOutput: 128_000,
+    pricing: { input: 10, output: 50, cachedInput: 0.25 },
+    inputModalities: ["metin", "gorsel"],
+    outputModalities: ["metin"],
+    capabilities: [
+      "akil-yurutme",
+      "gorsel-anlama",
+      "arac-kullanimi",
+      "kod",
+      "uzun-baglam",
+      "onbellekleme",
+      "toplu-islem",
+    ],
+    summary:
+      "Anthropic'in en yüksek yetenek katmanı; zorlu akıl yürütme ve uzun soluklu ajan işleri için.",
+    description:
+      "Claude Fable 5.1, Fable 5'in aynı girdi ve çıktı fiyatını koruyan güncel halefidir. Uzun süre çalışan kod ajanları, çok adımlı araştırma ve belge, tablo ile sunum üretiminde güçlendirilmiştir. Akıl yürütme her zaman açıktır; daha sıradan işlerde Anthropic önce Opus 5'i denemeyi önerir. Önbellekten okuma fiyatı Fable 5'e göre dörtte bire düşürülmüştür.",
+    strengths: [
+      "Uzun soluklu, çok adımlı ajan görevleri için Anthropic'in en güçlü modeli",
+      "1 milyon token bağlam ve 128 bin token çıktı sınırı",
+      "Önbellekten okumada çok düşük 0,25 $/1M token fiyatı",
+    ],
+    weaknesses: [
+      "10 $ / 50 $ fiyatıyla rutin işler için pahalı",
+      "Akıl yürütme kapatılamaz; basit görevlerde gecikme ve token tüketimi artabilir",
+      "Anthropic, çoğu iş yükünde önce daha ucuz Opus 5'i öneriyor",
+    ],
+    useCases: [
+      "Uzun süre çalışan otonom kod ve dönüşüm ajanları",
+      "Çok kaynaklı araştırma ve karmaşık profesyonel analiz",
+      "Büyük belge, tablo ve sunum üretim akışları",
+    ],
+    docsUrl: "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+    source: ANTHROPIC_FABLE_51_SRC,
+  },
   {
     slug: "claude-fable-5",
     name: "Claude Fable 5",
@@ -201,11 +271,7 @@ export const models: Model[] = [
     license: "kapali",
     contextWindow: 1_000_000,
     maxOutput: 128_000,
-    pricing: {
-      input: 3,
-      output: 15,
-      promo: { input: 2, output: 10, until: "2026-08-31" },
-    },
+    pricing: { input: 2, output: 10 },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
     capabilities: [
@@ -329,8 +395,15 @@ export const models: Model[] = [
     providerId: "openai",
     apiId: "gpt-5.6-sol",
     license: "kapali",
-    contextWindow: 1_000_000,
-    pricing: { input: 5, output: 30, cachedInput: 0.5 },
+    contextWindow: 1_050_000,
+    maxOutput: 128_000,
+    pricing: {
+      input: 4,
+      output: 20,
+      cachedInput: 0.4,
+      tiers: [{ over: 272_000, input: 8, output: 30, cachedInput: 0.8 }],
+      note: "Geçici tanıtım fiyatı; OpenAI en az 21 Kasım 2026'ya kadar geçerli olacağını belirtiyor",
+    },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
     capabilities: [
@@ -345,14 +418,14 @@ export const models: Model[] = [
     summary:
       "OpenAI'ın Temmuz 2026'da genel kullanıma açılan amiral gemisi; en zor görevler için.",
     description:
-      "GPT-5.6 Sol, GPT-5.6 ailesinin en güçlü üyesidir ve 9 Temmuz 2026'da genel kullanıma sunulmuştur. Üç katmanın tamamı (Sol, Terra, Luna) 1 milyon token bağlam penceresiyle gelir. Önbellekten okunan girdi standart fiyatın %10'una düşer; toplu işlem API'si ise girdi ve çıktıda düz %50 indirim sağlar.",
+      "GPT-5.6 Sol, GPT-5.6 ailesinin en güçlü üyesidir ve 9 Temmuz 2026'da genel kullanıma sunulmuştur. Üç katmanın tamamı (Sol, Terra, Luna) 1,05 milyon token bağlam ve 128 bin token çıktı sınırıyla gelir. Önbellekten okunan girdi standart fiyatın %10'una düşer; 272 bin token'ı aşan istemlerde isteğin tamamı daha yüksek tarifeden ücretlendirilir.",
     strengths: [
       "En geniş araç, kütüphane ve topluluk ekosistemi",
       "Otomatik istem önbelleklemesi ile %90 girdi tasarrufu",
-      "1 milyon token bağlam penceresi",
+      "1,05 milyon token bağlam penceresi",
     ],
     weaknesses: [
-      "Çıktı fiyatı ($30) rakiplerine göre yüksek",
+      "Tanıtım fiyatında bile çıktı maliyeti 20 $/1M ile yüksek",
       "272 bin token üstü istekler 2 kat girdi, 1,5 kat çıktı ücretlendirilir",
       "Aynı fiyat kademesindeki Terra çoğu iş için yeterli",
     ],
@@ -361,8 +434,8 @@ export const models: Model[] = [
       "Kurumsal ajan sistemleri",
       "Yüksek kaliteli içerik ve analiz üretimi",
     ],
-    docsUrl: "https://developers.openai.com/api/docs/pricing",
-    source: OPENAI_SRC,
+    docsUrl: "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+    source: OPENAI_MODEL_SRC("gpt-5.6-sol"),
   },
   {
     slug: "gpt-5-6-terra",
@@ -370,8 +443,14 @@ export const models: Model[] = [
     providerId: "openai",
     apiId: "gpt-5.6-terra",
     license: "kapali",
-    contextWindow: 1_000_000,
-    pricing: { input: 2.5, output: 15, cachedInput: 0.25 },
+    contextWindow: 1_050_000,
+    maxOutput: 128_000,
+    pricing: {
+      input: 2,
+      output: 12,
+      cachedInput: 0.2,
+      tiers: [{ over: 272_000, input: 4, output: 18, cachedInput: 0.4 }],
+    },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
     capabilities: [
@@ -386,10 +465,10 @@ export const models: Model[] = [
     summary:
       "GPT-5.6 ailesinin orta katmanı; çoğu üretim yükü için önerilen denge noktası.",
     description:
-      "GPT-5.6 Terra, Sol'un yarı fiyatına 1 milyon token bağlam ve aynı özellik setini sunar. OpenAI ekosisteminde üretim iş yükleri için varsayılan tercih olarak konumlanır. Önbelleklenmiş girdi 0,25 $/1M seviyesine iner.",
+      "GPT-5.6 Terra, Sol'un yarı fiyatına 1,05 milyon token bağlam ve aynı özellik setini sunar. OpenAI ekosisteminde üretim iş yükleri için varsayılan tercih olarak konumlanır. Önbelleklenmiş girdi 0,20 $/1M seviyesine iner.",
     strengths: [
       "Fiyat/performans dengesi ailenin en iyisi",
-      "Sol ile aynı 1 milyon token bağlam",
+      "Sol ile aynı 1,05 milyon token bağlam",
       "Ucuz önbellek okuma fiyatı uzun sistem istemleri için ideal",
     ],
     weaknesses: [
@@ -402,8 +481,8 @@ export const models: Model[] = [
       "Kod üretimi ve inceleme",
       "Belge işleme hatları",
     ],
-    docsUrl: "https://developers.openai.com/api/docs/pricing",
-    source: OPENAI_SRC,
+    docsUrl: "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+    source: OPENAI_MODEL_SRC("gpt-5.6-terra"),
   },
   {
     slug: "gpt-5-6-luna",
@@ -411,8 +490,14 @@ export const models: Model[] = [
     providerId: "openai",
     apiId: "gpt-5.6-luna",
     license: "kapali",
-    contextWindow: 1_000_000,
-    pricing: { input: 1, output: 6, cachedInput: 0.1 },
+    contextWindow: 1_050_000,
+    maxOutput: 128_000,
+    pricing: {
+      input: 0.2,
+      output: 1.2,
+      cachedInput: 0.02,
+      tiers: [{ over: 272_000, input: 0.4, output: 1.8, cachedInput: 0.04 }],
+    },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
     capabilities: [
@@ -424,12 +509,12 @@ export const models: Model[] = [
       "toplu-islem",
     ],
     summary:
-      "GPT-5.6 ailesinin ekonomik katmanı; 1 milyon token bağlamı 1 $ girdi fiyatıyla sunar.",
+      "GPT-5.6 ailesinin ekonomik katmanı; 1,05 milyon token bağlamı 0,20 $ girdi fiyatıyla sunar.",
     description:
-      "GPT-5.6 Luna, ailenin en uygun fiyatlı üyesidir ancak bağlam penceresinden ödün vermez — Sol ve Terra ile aynı 1 milyon token'ı sunar. Yüksek hacimli, orta zorluktaki görevler için OpenAI'ın önerdiği ekonomik seçenektir.",
+      "GPT-5.6 Luna, ailenin en uygun fiyatlı üyesidir ancak bağlam penceresinden ödün vermez — Sol ve Terra ile aynı 1,05 milyon token'ı sunar. Yüksek hacimli, orta zorluktaki görevler için OpenAI'ın önerdiği ekonomik seçenektir.",
     strengths: [
-      "1 milyon token bağlamı çok düşük maliyetle sunar",
-      "Önbellek okuma 0,10 $/1M — RAG hatları için çok ucuz",
+      "1,05 milyon token bağlamı çok düşük maliyetle sunar",
+      "Önbellek okuma 0,02 $/1M — RAG hatları için çok ucuz",
       "Toplu işlemle birlikte maliyet yarıya iner",
     ],
     weaknesses: [
@@ -442,8 +527,8 @@ export const models: Model[] = [
       "RAG tabanlı soru-cevap",
       "Ekonomik sohbet arayüzleri",
     ],
-    docsUrl: "https://developers.openai.com/api/docs/pricing",
-    source: OPENAI_SRC,
+    docsUrl: "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+    source: OPENAI_MODEL_SRC("gpt-5.6-luna"),
   },
   {
     slug: "gpt-5-5",
@@ -451,8 +536,14 @@ export const models: Model[] = [
     providerId: "openai",
     apiId: "gpt-5.5",
     license: "kapali",
-    contextWindow: 1_000_000,
-    pricing: { input: 5, output: 30, cachedInput: 0.5 },
+    contextWindow: 1_050_000,
+    maxOutput: 128_000,
+    pricing: {
+      input: 5,
+      output: 30,
+      cachedInput: 0.5,
+      tiers: [{ over: 272_000, input: 10, output: 45, cachedInput: 1 }],
+    },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
     capabilities: [
@@ -483,8 +574,8 @@ export const models: Model[] = [
       "Mevcut istem kütüphanelerinin korunması",
       "Genel amaçlı içerik ve analiz",
     ],
-    docsUrl: "https://developers.openai.com/api/docs/pricing",
-    source: OPENAI_SRC,
+    docsUrl: "https://developers.openai.com/api/docs/models/gpt-5.5",
+    source: OPENAI_MODEL_SRC("gpt-5.5"),
   },
   {
     slug: "gpt-5-4",
@@ -492,8 +583,14 @@ export const models: Model[] = [
     providerId: "openai",
     apiId: "gpt-5.4",
     license: "kapali",
-    contextWindow: 1_000_000,
-    pricing: { input: 2.5, output: 15, cachedInput: 0.25 },
+    contextWindow: 1_050_000,
+    maxOutput: 128_000,
+    pricing: {
+      input: 2.5,
+      output: 15,
+      cachedInput: 0.25,
+      tiers: [{ over: 272_000, input: 5, output: 22.5, cachedInput: 0.5 }],
+    },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
     capabilities: [
@@ -524,8 +621,8 @@ export const models: Model[] = [
       "Genel amaçlı üretim iş yükleri",
       "Kod ve metin üretimi",
     ],
-    docsUrl: "https://developers.openai.com/api/docs/pricing",
-    source: OPENAI_SRC,
+    docsUrl: "https://developers.openai.com/api/docs/models/gpt-5.4",
+    source: OPENAI_MODEL_SRC("gpt-5.4"),
   },
   {
     slug: "gpt-5-4-mini",
@@ -534,6 +631,7 @@ export const models: Model[] = [
     apiId: "gpt-5.4-mini",
     license: "kapali",
     contextWindow: 400_000,
+    maxOutput: 128_000,
     pricing: { input: 0.75, output: 4.5, cachedInput: 0.075 },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
@@ -563,8 +661,8 @@ export const models: Model[] = [
       "Basit araç çağıran asistanlar",
       "Orta hacimli veri işleme",
     ],
-    docsUrl: "https://developers.openai.com/api/docs/pricing",
-    source: OPENAI_SRC,
+    docsUrl: "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+    source: OPENAI_MODEL_SRC("gpt-5.4-mini"),
   },
   {
     slug: "gpt-5-4-nano",
@@ -573,6 +671,7 @@ export const models: Model[] = [
     apiId: "gpt-5.4-nano",
     license: "kapali",
     contextWindow: 400_000,
+    maxOutput: 128_000,
     pricing: { input: 0.2, output: 1.25, cachedInput: 0.02 },
     inputModalities: ["metin"],
     outputModalities: ["metin"],
@@ -596,8 +695,8 @@ export const models: Model[] = [
       "Büyük ajan sistemlerinde ön filtreleme",
       "Basit veri çıkarımı",
     ],
-    docsUrl: "https://developers.openai.com/api/docs/pricing",
-    source: OPENAI_SRC,
+    docsUrl: "https://developers.openai.com/api/docs/models/gpt-5.4-nano",
+    source: OPENAI_MODEL_SRC("gpt-5.4-nano"),
   },
   {
     slug: "gpt-5-4-pro",
@@ -605,8 +704,13 @@ export const models: Model[] = [
     providerId: "openai",
     apiId: "gpt-5.4-pro",
     license: "kapali",
-    contextWindow: 1_000_000,
-    pricing: { input: 30, output: 180 },
+    contextWindow: 1_050_000,
+    maxOutput: 128_000,
+    pricing: {
+      input: 30,
+      output: 180,
+      tiers: [{ over: 272_000, input: 60, output: 270 }],
+    },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
     capabilities: [
@@ -635,18 +739,67 @@ export const models: Model[] = [
       "Yüksek riskli kararlarda ikinci görüş",
       "Zor kıyaslama problemleri",
     ],
-    docsUrl: "https://developers.openai.com/api/docs/pricing",
-    source: OPENAI_SRC,
+    docsUrl: "https://developers.openai.com/api/docs/models/gpt-5.4-pro",
+    source: OPENAI_MODEL_SRC("gpt-5.4-pro"),
   },
 
   // ------------------------------------------------------------------- Google
+  {
+    slug: "gemini-3-8-flash",
+    name: "Gemini 3.8 Flash",
+    providerId: "google",
+    apiId: "gemini-3.8-flash",
+    license: "kapali",
+    contextWindow: 1_048_576,
+    maxOutput: 65_536,
+    pricing: {
+      input: 1.5,
+      output: 7.5,
+      cachedInput: 0.15,
+      promo: { input: 0.75, output: 3.75, until: "2026-12-31" },
+      note: "Tanıtım döneminde önbellekli girdi 0,075 $/1M token",
+    },
+    inputModalities: ["metin", "gorsel", "ses", "video"],
+    outputModalities: ["metin"],
+    capabilities: [
+      "akil-yurutme",
+      "gorsel-anlama",
+      "arac-kullanimi",
+      "kod",
+      "uzun-baglam",
+      "onbellekleme",
+      "toplu-islem",
+    ],
+    summary:
+      "Google'ın uzun soluklu kod ve ajan işleri için geliştirdiği en güçlü Flash modeli.",
+    description:
+      "Gemini 3.8 Flash, 3.7 Flash'tan yalnızca üç hafta sonra gelen ve daha uzun ajan döngülerine odaklanan güncel Flash modelidir. Metin, görsel, ses, video ve PDF girdilerini işler; ayarlanabilir akıl yürütme ile bilgisayar kullanımı, arama ve kod çalıştırma araçlarını destekler. Daha yüksek çaba düzeylerinde fazladan düşünme ve araç çağrıları yaptığı için hız kadar toplam token tüketimini de ölçmek gerekir.",
+    strengths: [
+      "Metin, görsel, ses ve video girdisini tek modelde işler",
+      "1 milyon token bağlam ve kapsamlı yerleşik araç desteği",
+      "2026 sonuna kadar yarı fiyatlı tanıtım tarifesi",
+    ],
+    weaknesses: [
+      "Zor görevlerde daha fazla akıl yürütme token'ı tüketebilir",
+      "Çıktısı yalnızca metindir; medya üretmez",
+      "Tanıtım fiyatı 2027 başında iki katına çıkacak",
+    ],
+    useCases: [
+      "Uzun soluklu yazılım geliştirme ajanları",
+      "Video, ses ve belge içeren çok kipli analiz",
+      "Bilgisayar ve arama araçları kullanan kurumsal iş akışları",
+    ],
+    docsUrl: "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+    source: GOOGLE_38_SRC,
+  },
   {
     slug: "gemini-3-1-pro",
     name: "Gemini 3.1 Pro",
     providerId: "google",
     apiId: "gemini-3.1-pro-preview",
     license: "kapali",
-    contextWindow: 2_000_000,
+    contextWindow: 1_048_576,
+    maxOutput: 65_536,
     pricing: {
       input: 2,
       output: 12,
@@ -664,11 +817,11 @@ export const models: Model[] = [
       "toplu-islem",
     ],
     summary:
-      "2 milyon token ile sektörün en geniş bağlam penceresi; video dahil dört kipte girdi alır.",
+      "1.048.576 token bağlam; video dahil dört kipte girdi alan çok kipli Pro ön izlemesi.",
     description:
-      "Gemini 3.1 Pro, 2 milyon token bağlam penceresiyle listedeki en geniş belleğe sahip modeldir. Metin, görsel, ses ve videoyu doğrudan girdi olarak kabul eder — bu, tek başına video analizi gerektiren iş akışları için belirleyici bir avantajdır. 200 bin token'ı aşan istemlerde hem girdi hem çıktı fiyatı yaklaşık iki katına çıkar.",
+      "Gemini 3.1 Pro, 1.048.576 token bağlam penceresine sahip bir ön izleme modelidir. Metin, görsel, ses, video ve PDF'yi doğrudan girdi olarak kabul eder. 200 bin token'ı aşan istemlerde hem girdi hem çıktı fiyatı daha yüksek kademeye geçer.",
     strengths: [
-      "2 milyon token — kategorisinin en geniş bağlamı",
+      "1.048.576 token bağlam ve 65.536 token çıktı sınırı",
       "Video ve ses dahil dört kipte doğrudan girdi",
       "Toplu işlem API'sinde %50 indirim",
     ],
@@ -682,7 +835,7 @@ export const models: Model[] = [
       "Tüm kod tabanını tek istemde inceleme",
       "Çok kipli araştırma ve raporlama",
     ],
-    docsUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+    docsUrl: "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
     source: GOOGLE_SRC,
   },
   {
@@ -691,8 +844,14 @@ export const models: Model[] = [
     providerId: "google",
     apiId: "gemini-3.6-flash",
     license: "kapali",
-    contextWindow: 1_000_000,
-    pricing: { input: 1.5, output: 7.5 },
+    contextWindow: 1_048_576,
+    maxOutput: 65_536,
+    pricing: {
+      input: 1.5,
+      output: 7.5,
+      cachedInput: 0.15,
+      promo: { input: 0.75, output: 3.75, until: "2026-12-31" },
+    },
     inputModalities: ["metin", "gorsel", "ses", "video"],
     outputModalities: ["metin"],
     capabilities: [
@@ -705,9 +864,9 @@ export const models: Model[] = [
       "toplu-islem",
     ],
     summary:
-      "Gemini'nin en güncel Flash modeli; 1 milyon bağlam ve çok kipli girdiyi ucuza sunar.",
+      "Gemini'nin önceki Flash nesli; süreli indirimle 1 milyon bağlamı ve çok kipli girdiyi ucuza sunar.",
     description:
-      "Gemini 3.6 Flash, Google'ın hız odaklı katmanının en yeni üyesidir. 3.5 Flash ile aynı girdi fiyatına sahiptir ancak çıktı fiyatı daha düşüktür (7,50 $ / 9 $). Ücretsiz katmanda da sınırlı erişim sunar, bu da prototipleme için önemli bir avantajdır.",
+      "Gemini 3.6 Flash, Google'ın hız odaklı katmanının önceki nesil üyesidir. 2026 sonuna kadar 0,75 $ girdi ve 3,75 $ çıktı tanıtım fiyatı uygulanır; 1 Ocak 2027'de liste fiyatı 1,50 $ / 7,50 $ olacaktır. Ücretsiz katmanda da sınırlı erişim sunar.",
     strengths: [
       "Çok kipli girdiyi düşük fiyata sunar",
       "Ücretsiz katman ile hızlı prototipleme",
@@ -723,7 +882,7 @@ export const models: Model[] = [
       "Görsel ve ses içerikli belge işleme",
       "Yüksek hacimli üretim yükleri",
     ],
-    docsUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+    docsUrl: "https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash",
     source: GOOGLE_SRC,
   },
   {
@@ -732,8 +891,9 @@ export const models: Model[] = [
     providerId: "google",
     apiId: "gemini-3.5-flash",
     license: "kapali",
-    contextWindow: 1_000_000,
-    pricing: { input: 1.5, output: 9 },
+    contextWindow: 1_048_576,
+    maxOutput: 65_536,
+    pricing: { input: 1.5, output: 9, cachedInput: 0.15 },
     inputModalities: ["metin", "gorsel", "ses", "video"],
     outputModalities: ["metin"],
     capabilities: [
@@ -764,7 +924,7 @@ export const models: Model[] = [
       "Çok kipli içerik analizi",
       "Genel amaçlı asistanlar",
     ],
-    docsUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+    docsUrl: "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash",
     source: GOOGLE_SRC,
   },
   {
@@ -773,9 +933,10 @@ export const models: Model[] = [
     providerId: "google",
     apiId: "gemini-3.5-flash-lite",
     license: "kapali",
-    contextWindow: 1_000_000,
-    pricing: { input: 0.3, output: 2.5 },
-    inputModalities: ["metin", "gorsel"],
+    contextWindow: 1_048_576,
+    maxOutput: 65_536,
+    pricing: { input: 0.3, output: 2.5, cachedInput: 0.03 },
+    inputModalities: ["metin", "gorsel", "ses", "video"],
     outputModalities: ["metin"],
     capabilities: [
       "gorsel-anlama",
@@ -795,7 +956,7 @@ export const models: Model[] = [
     ],
     weaknesses: [
       "Akıl yürütme yeteneği sınırlı",
-      "Ses ve video girdisi desteklemez",
+      "Karmaşık çok adımlı görevlerde üst katmanların gerisinde",
       "Karmaşık kod görevlerinde zayıf",
     ],
     useCases: [
@@ -803,7 +964,7 @@ export const models: Model[] = [
       "Toplu sınıflandırma ve etiketleme",
       "Ekonomik özetleme hatları",
     ],
-    docsUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+    docsUrl: "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
     source: GOOGLE_SRC,
   },
   {
@@ -812,10 +973,12 @@ export const models: Model[] = [
     providerId: "google",
     apiId: "gemini-3.1-flash-lite",
     license: "kapali",
-    contextWindow: 1_000_000,
+    contextWindow: 1_048_576,
+    maxOutput: 65_536,
     pricing: {
       input: 0.25,
       output: 1.5,
+      cachedInput: 0.025,
       note: "Ses girdisi 0,50 $/1M olarak ücretlendirilir",
     },
     inputModalities: ["metin", "gorsel", "ses", "video"],
@@ -846,11 +1009,58 @@ export const models: Model[] = [
       "Yüksek hacimli çok kipli veri işleme",
       "Prototipleme ve deneysel projeler",
     ],
-    docsUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+    docsUrl: "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite",
     source: GOOGLE_SRC,
   },
 
   // ---------------------------------------------------------------------- xAI
+  {
+    slug: "grok-4-6",
+    name: "Grok 4.6",
+    providerId: "xai",
+    apiId: "grok-4.6",
+    license: "kapali",
+    contextWindow: 500_000,
+    pricing: {
+      input: 2,
+      output: 6,
+      cachedInput: 0.5,
+      tiers: [
+        { over: 200_000, input: 4, output: 12, cachedInput: 1 },
+      ],
+    },
+    inputModalities: ["metin", "gorsel"],
+    outputModalities: ["metin"],
+    capabilities: [
+      "akil-yurutme",
+      "gorsel-anlama",
+      "arac-kullanimi",
+      "kod",
+      "uzun-baglam",
+      "onbellekleme",
+    ],
+    summary:
+      "xAI'ın uzun çalışan ajanlar, kod ve görsel iş akışları için güncel amiral gemisi.",
+    description:
+      "Grok 4.6, Grok 4.5'in üzerine uzun süre çalışan ajanlar ve daha iddialı etkileşimli ile görsel işler için kurulmuştur. Metin ve görsel girdi, yapılandırılmış çıktı, araç çağırma ve dört akıl yürütme düzeyi sunar. 200 bin token'a ulaşan istemlerde tüm girdi ve çıktı iki kat fiyatlanır; uzun bağlam bütçesi bu eşik üzerinden hesaplanmalıdır.",
+    strengths: [
+      "Kod, ajan ve görsel işlerde güncel xAI amiral gemisi",
+      "Dört düzeyde ayarlanabilir akıl yürütme",
+      "İşlev çağırma ve yapılandırılmış çıktı desteği",
+    ],
+    weaknesses: [
+      "200 bin token'dan itibaren fiyat iki katına çıkar",
+      "500 bin token bağlam bazı 1M rakiplerinden daha dar",
+      "Toplu işlem API'si desteklenmiyor",
+    ],
+    useCases: [
+      "Uzun süre çalışan kod ve bakım ajanları",
+      "Görsel arayüz ve etkileşim analizi",
+      "Araç kullanan bilgi ve araştırma iş akışları",
+    ],
+    docsUrl: "https://docs.x.ai/developers/models/grok-4.6",
+    source: XAI_46_SRC,
+  },
   {
     slug: "grok-4-5",
     name: "Grok 4.5",
@@ -862,7 +1072,7 @@ export const models: Model[] = [
       input: 2,
       output: 6,
       cachedInput: 0.3,
-      tiers: [{ over: 200_000, input: 4, output: 12 }],
+      tiers: [{ over: 200_000, input: 4, output: 12, cachedInput: 0.6 }],
     },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
@@ -872,6 +1082,7 @@ export const models: Model[] = [
       "arac-kullanimi",
       "kod",
       "uzun-baglam",
+      "onbellekleme",
     ],
     summary:
       "xAI'ın amiral gemisi; isteğe bağlı X araması ile güncel veriye erişebilir.",
@@ -906,7 +1117,7 @@ export const models: Model[] = [
       input: 1.25,
       output: 2.5,
       cachedInput: 0.2,
-      tiers: [{ over: 200_000, input: 2.5, output: 5 }],
+      tiers: [{ over: 200_000, input: 2.5, output: 5, cachedInput: 0.4 }],
     },
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
@@ -916,6 +1127,8 @@ export const models: Model[] = [
       "arac-kullanimi",
       "kod",
       "uzun-baglam",
+      "onbellekleme",
+      "toplu-islem",
     ],
     summary:
       "1 milyon token bağlamı 2,50 $ çıktı fiyatıyla sunan çok agresif bir fiyat/performans noktası.",
@@ -950,10 +1163,10 @@ export const models: Model[] = [
     contextWindow: 1_000_000,
     maxOutput: 384_000,
     pricing: {
-      input: 0.435,
-      output: 0.87,
-      cachedInput: 0.003625,
-      note: "Önbellek isabetinde girdi maliyeti 120 kat düşer",
+      input: 1.32,
+      output: 3.96,
+      cachedInput: 0.044,
+      note: "Hafta içi 01:00–04:00 ve 06:00–10:00 UTC tepe fiyatı gösterilir; diğer saatlerde girdi, çıktı ve önbellek fiyatları yarıya iner",
     },
     inputModalities: ["metin"],
     outputModalities: ["metin"],
@@ -965,9 +1178,9 @@ export const models: Model[] = [
       "onbellekleme",
     ],
     summary:
-      "Batılı amiral gemilerinin onda biri fiyatına yakın performans sunan Çinli model.",
+      "Saat bazlı tarifesi ve agresif önbellek indirimiyle maliyet odaklı Çinli amiral gemisi.",
     description:
-      "DeepSeek V4 Pro, 1 milyon token bağlam penceresini 0,435 $ girdi ve 0,87 $ çıktı fiyatıyla sunar — bu, GPT-5.6 Sol'un çıktı fiyatının otuzda birinden azdır. Önbellek isabet fiyatlandırması sektördeki en agresif olanıdır. Maliyet baskısı yüksek projelerde ciddi bir alternatiftir.",
+      "DeepSeek V4 Pro, 1 milyon token bağlam penceresini saat bazlı bir tarifeyle sunar. Katalog ihtiyatlı olmak için hafta içi tepe fiyatını gösterir: 1,32 $ girdi ve 3,96 $ çıktı; belirtilen tepe saatlerinin dışında bütün token fiyatları yarıya iner. Önbellek isabet fiyatlandırması yine çok agresiftir.",
     strengths: [
       "Sektörün en iyi fiyat/performans oranlarından biri",
       "Sektörün en agresif önbellek isabet indirimi",
@@ -995,18 +1208,18 @@ export const models: Model[] = [
     contextWindow: 1_000_000,
     maxOutput: 384_000,
     pricing: {
-      input: 0.14,
-      output: 0.28,
-      cachedInput: 0.0028,
-      note: "Önbellek isabetinde girdi maliyeti 50 kat düşer",
+      input: 0.44,
+      output: 1.32,
+      cachedInput: 0.014,
+      note: "Hafta içi 01:00–04:00 ve 06:00–10:00 UTC tepe fiyatı gösterilir; diğer saatlerde girdi, çıktı ve önbellek fiyatları yarıya iner",
     },
     inputModalities: ["metin"],
     outputModalities: ["metin"],
     capabilities: ["arac-kullanimi", "kod", "uzun-baglam", "onbellekleme"],
     summary:
-      "1 milyon token bağlamı 0,28 $ çıktı fiyatıyla sunan, kataloğun en ucuz hızlı modeli.",
+      "1 milyon token bağlamı saat bazlı tepe/yoğunluk dışı tarifeyle sunan hızlı model.",
     description:
-      "DeepSeek V4 Flash, V4 Pro'nun hız ve maliyet odaklı sürümüdür. 1 milyon token bağlamı 0,14 $ girdi ve 0,28 $ çıktı fiyatıyla sunar. Ölçek ekonomisinin belirleyici olduğu, milyonlarca istek işleyen sistemlerde tercih edilir.",
+      "DeepSeek V4 Flash, V4 Pro'nun hız ve maliyet odaklı sürümüdür. Katalog hafta içi tepe tarifesini gösterir: 0,44 $ girdi ve 1,32 $ çıktı; diğer saatlerde ücretler yarıya iner. Ölçek ekonomisinin belirleyici olduğu yüksek hacimli sistemlerde tercih edilir.",
     strengths: [
       "Kapalı modeller arasında en düşük maliyetlerden biri",
       "1 milyon token bağlam",
@@ -1118,6 +1331,7 @@ export const models: Model[] = [
     license: "acik-agirlik",
     contextWindow: 256_000,
     pricing: { input: 0.5, output: 1.5 },
+    parameters: 675,
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
     capabilities: [
@@ -1126,6 +1340,7 @@ export const models: Model[] = [
       "arac-kullanimi",
       "kod",
       "onbellekleme",
+      "toplu-islem",
     ],
     summary:
       "Avrupa merkezli amiral gemi; GDPR/KVKK uyumu ve veri egemenliği önceliği olan kurumlar için.",
@@ -1157,9 +1372,16 @@ export const models: Model[] = [
     license: "acik-agirlik",
     contextWindow: 256_000,
     pricing: { input: 0.15, output: 0.6 },
+    parameters: 119,
     inputModalities: ["metin", "gorsel"],
     outputModalities: ["metin"],
-    capabilities: ["gorsel-anlama", "arac-kullanimi", "kod", "onbellekleme"],
+    capabilities: [
+      "gorsel-anlama",
+      "arac-kullanimi",
+      "kod",
+      "onbellekleme",
+      "toplu-islem",
+    ],
     summary:
       "Mistral'ın ekonomik katmanı; Avrupa veri işleme garantisini düşük maliyetle birleştirir.",
     description:
@@ -1185,12 +1407,99 @@ export const models: Model[] = [
 
   // ------------------------------------------------------------------ Alibaba
   {
+    slug: "qwen-3-8-max",
+    name: "Qwen3.8 Max",
+    providerId: "alibaba",
+    apiId: "qwen3.8-max",
+    license: "acik-agirlik",
+    contextWindow: 1_000_000,
+    maxOutput: 131_072,
+    pricing: { input: 1.65, output: 4.951, cachedInput: 0.206 },
+    parameters: 2_400,
+    inputModalities: ["metin", "gorsel", "video"],
+    outputModalities: ["metin"],
+    capabilities: [
+      "akil-yurutme",
+      "gorsel-anlama",
+      "arac-kullanimi",
+      "kod",
+      "uzun-baglam",
+      "onbellekleme",
+      "yerel-calisma",
+    ],
+    summary:
+      "Qwen'in 2,4 trilyon parametreli açık ağırlıklı amiral gemisi; API sürümü yerel görsel zekâ sunar.",
+    description:
+      "Qwen3.8 Max, 2,4 trilyon toplam ve yaklaşık 95 milyar etkin parametreli Qwen amiral gemisidir. Alibaba'nın barındırılan API sürümü metin, görsel ve video girdisini 1 milyon token bağlamla işler. İndirilebilir Qwen3.8-2.4T-A95B ağırlıkları ise metin odaklıdır, akıl yürütmeyi zorunlu tutar ve yerelde aynı bulut özelliklerinin tamamını sunmaz; iki dağıtım biçimini eşdeğer varsaymamak gerekir.",
+    strengths: [
+      "Açık ağırlıkta amiral gemisi ölçeği ve yerel dağıtım seçeneği",
+      "API'de 1 milyon token bağlam ile görsel ve video girdisi",
+      "131 bin token'a kadar uzun çıktı üretimi",
+    ],
+    weaknesses: [
+      "2,4 trilyon parametreyi yerelde çalıştırmak çok ağır altyapı ister",
+      "Açık ağırlık sürümü bulut API'sinin görsel ve araç özelliklerini bire bir taşımaz",
+      "Fiyat bölgeye göre değişir; katalog global ABD tarifesini gösterir",
+    ],
+    useCases: [
+      "Büyük kod tabanlarında uzun soluklu ajan çalışması",
+      "Çok uzun belge ve video arşivlerinde analiz",
+      "Büyük kurumlarda özelleştirilebilir yerel model dağıtımı",
+    ],
+    docsUrl: "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+    source: QWEN_38_MAX_SRC,
+  },
+  {
+    slug: "qwen-3-8-flash",
+    name: "Qwen3.8 Flash",
+    providerId: "alibaba",
+    apiId: "qwen3.8-flash",
+    license: "acik-agirlik",
+    contextWindow: 1_000_000,
+    maxOutput: 131_072,
+    pricing: { input: 0.16, output: 0.47, cachedInput: 0.016 },
+    parameters: 176,
+    inputModalities: ["metin", "gorsel", "video"],
+    outputModalities: ["metin"],
+    capabilities: [
+      "akil-yurutme",
+      "gorsel-anlama",
+      "arac-kullanimi",
+      "kod",
+      "uzun-baglam",
+      "onbellekleme",
+      "yerel-calisma",
+    ],
+    summary:
+      "6 milyar etkin parametreyle çalışan, multimodal ve açık ağırlıklı fiyat/performans modeli.",
+    description:
+      "Qwen3.8 Flash, 125 milyar ana model parametresi ile 51 milyar N-gram gömme parametresini birleştiren ve token başına yalnızca 6 milyar parametreyi etkinleştiren açık ağırlıklı bir MoE modelidir. API sürümü metin, görsel ve video girdisiyle 1 milyon token bağlam sunar. Düşük fiyatı ve araç odaklı tasarımı onu yüksek hacimli kod, yardımcı ajan ve içerik işleme görevleri için güçlü bir seçenek yapar.",
+    strengths: [
+      "0,16 $ / 0,47 $ ile güçlü fiyat/performans oranı",
+      "1 milyon token bağlam ve 131 bin token çıktı sınırı",
+      "Açık ağırlık, multimodal girdi ve yalnızca 6B etkin parametre",
+    ],
+    weaknesses: [
+      "Yerel sürümde 1M bağlam için ek YaRN yapılandırması gerekebilir",
+      "Max katmanına göre zor akıl yürütme tavanı daha düşük",
+      "Fiyat ve kullanılabilirlik Alibaba bölgesine göre değişebilir",
+    ],
+    useCases: [
+      "Yüksek hacimli kod ve yardımcı ajan iş yükleri",
+      "Ekonomik görsel ve video anlayışı",
+      "Kendi altyapısında düşük etkin-parametreli uzun bağlam dağıtımı",
+    ],
+    docsUrl: "https://help.aliyun.com/en/model-studio/qwen3-8-flash",
+    source: QWEN_38_FLASH_SRC,
+  },
+  {
     slug: "qwen-3-7-plus",
     name: "Qwen3.7 Plus",
     providerId: "alibaba",
     apiId: "qwen3.7-plus",
     license: "kapali",
     contextWindow: 1_000_000,
+    maxOutput: 131_072,
     pricing: {
       input: 0.4,
       output: 1.6,
@@ -1228,7 +1537,7 @@ export const models: Model[] = [
       "Büyük kod tabanlarında ajan destekli çalışma",
       "Maliyet duyarlı uzun bağlam işleri",
     ],
-    docsUrl: "https://www.alibabacloud.com/help/en/model-studio/text-generation-model/",
+    docsUrl: "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-plus",
     source: ALIBABA_SRC,
   },
   {
@@ -1276,6 +1585,142 @@ export const models: Model[] = [
     ],
     docsUrl: "https://www.alibabacloud.com/help/en/model-studio/text-generation-model/",
     source: ALIBABA_SRC,
+  },
+
+  // ---------------------------------------------------------------------- Z.ai
+  {
+    slug: "glm-5-3",
+    name: "GLM-5.3",
+    providerId: "zai",
+    apiId: "glm-5.3",
+    license: "acik-agirlik",
+    contextWindow: 1_000_000,
+    maxOutput: 128_000,
+    pricing: { input: 1.4, output: 4.4, cachedInput: 0.26 },
+    parameters: 753,
+    inputModalities: ["metin"],
+    outputModalities: ["metin"],
+    capabilities: [
+      "akil-yurutme",
+      "arac-kullanimi",
+      "kod",
+      "uzun-baglam",
+      "onbellekleme",
+      "yerel-calisma",
+    ],
+    summary:
+      "Z.ai'ın kod ve uzun soluklu ajan görevlerine odaklanan açık ağırlıklı amiral gemisi.",
+    description:
+      "GLM-5.3, GLM-5.2 tabanı üzerinde genişletilmiş son eğitimle güçlendirilen 753 milyar parametreli açık ağırlıklı modeldir. Metin girdisiyle 1 milyon token bağlam ve 128 bin token çıktı sunar. Akıl yürütme her zaman açıktır; low, high ve max düzeyleri maliyet ile derinlik arasında ayar yapmayı sağlar.",
+    strengths: [
+      "Açık ağırlıkta güçlü kod ve uzun soluklu ajan performansı",
+      "1 milyon token bağlam ve 128 bin token çıktı",
+      "OpenAI, Responses ve Anthropic uyumlu API seçenekleri",
+    ],
+    weaknesses: [
+      "Yalnız metin girdisi kabul eder",
+      "Akıl yürütme kapatılamaz",
+      "753B parametre yerel çalıştırmada ciddi donanım gerektirir",
+    ],
+    useCases: [
+      "Büyük kod tabanlarında otonom geliştirme",
+      "Uzun bağlamlı araştırma ve belge analizi",
+      "Özelleştirilebilir kurum içi ajan altyapıları",
+    ],
+    docsUrl: "https://docs.z.ai/guides/llm/glm-5.3",
+    source: ZAI_PRICING_SRC,
+  },
+  {
+    slug: "glm-5-3-flash",
+    name: "GLM-5.3 Flash",
+    providerId: "zai",
+    apiId: "glm-5.3-flash",
+    license: "acik-agirlik",
+    contextWindow: 1_000_000,
+    maxOutput: 128_000,
+    pricing: {
+      input: 0.15,
+      output: 0.5,
+      cachedInput: 0.03,
+      promo: { input: 0.075, output: 0.25, until: "2026-09-09" },
+      note: "Tanıtım döneminde önbellekli girdi 0,015 $/1M token",
+    },
+    parameters: 320,
+    inputModalities: ["metin", "gorsel"],
+    outputModalities: ["metin"],
+    capabilities: [
+      "akil-yurutme",
+      "gorsel-anlama",
+      "arac-kullanimi",
+      "kod",
+      "uzun-baglam",
+      "onbellekleme",
+      "yerel-calisma",
+    ],
+    summary:
+      "18 milyar etkin parametreli açık multimodal model; uzun bağlamı düşük maliyetle işler.",
+    description:
+      "GLM-5.3 Flash, 320 milyar toplam ve 18 milyar etkin parametreli, doğrusal ve seyrek dikkati birleştiren açık ağırlıklı bir modeldir. Görsel girdiyi kod, tarayıcı ve arayüz döngülerinin parçası olarak kullanır; 1 milyon token bağlamı korurken GLM-5.3'e göre hesaplama ve KV önbellek yükünü belirgin biçimde düşürür. Akıl yürütme zorunludur ve çaba düzeyi ayarlanabilir.",
+    strengths: [
+      "18B etkin parametreyle düşük maliyetli uzun bağlam çıkarımı",
+      "Yerel görsel anlayış ve araç kullanan kod döngüleri",
+      "Açık ağırlık ve 1 milyon token bağlam",
+    ],
+    weaknesses: [
+      "Akıl yürütme kapatılamaz",
+      "320B toplam ağırlık yerel dağıtımda hâlâ güçlü donanım ister",
+      "Yarı fiyat kampanyası 9 Eylül 2026'da sona eriyor",
+    ],
+    useCases: [
+      "Görsel geri bildirim kullanan kod ve arayüz ajanları",
+      "Uzun belge ve kod tabanı analizi",
+      "Maliyet duyarlı yerel veya barındırılmış ajan iş yükleri",
+    ],
+    docsUrl: "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+    source: ZAI_PRICING_SRC,
+  },
+
+  // -------------------------------------------------------------------- NVIDIA
+  {
+    slug: "nemotron-3-5-lightning-30b-a3b",
+    name: "Nemotron 3.5 Lightning 30B-A3B",
+    providerId: "nvidia",
+    apiId: "nvidia/nemotron-3.5-lightning-30b-a3b",
+    license: "acik-agirlik",
+    contextWindow: 1_000_000,
+    pricing: null,
+    parameters: 30,
+    inputModalities: ["metin"],
+    outputModalities: ["metin"],
+    capabilities: [
+      "akil-yurutme",
+      "arac-kullanimi",
+      "kod",
+      "uzun-baglam",
+      "yerel-calisma",
+    ],
+    summary:
+      "Yalnızca 3 milyar etkin parametreyle uzun çalışan ajanlara odaklanan açık NVIDIA modeli.",
+    description:
+      "Nemotron 3.5 Lightning 30B-A3B, 30 milyar toplam ve 3 milyar etkin parametreli Mamba-2, MoE ve dikkat hibritidir. 1 milyon token'a kadar bağlamı düşük etkin hesaplama yüküyle işler; uzun süre çalışan ajanlar, yardımcı ajanlar, RAG ve kod iş akışları için tasarlanmıştır. Model kartındaki NVFP4 sürümü NVIDIA GPU'ları için optimize edilmiştir ve Türkçe resmî desteklenen diller arasında değildir.",
+    strengths: [
+      "Yalnızca 3B etkin parametreyle verimli çıkarım",
+      "1 milyon token'a kadar bağlam",
+      "Açık ağırlık ve uzun çalışan ajanlara özel tasarım",
+    ],
+    weaknesses: [
+      "Türkçe resmî desteklenen diller arasında değil",
+      "NVFP4 sürümü NVIDIA donanımına güçlü biçimde bağlı",
+      "Barındırma maliyeti donanıma göre değiştiği için token fiyatı yok",
+    ],
+    useCases: [
+      "Yüksek çağrı hacimli yardımcı ajan kümeleri",
+      "Uzun bağlamlı RAG ve kod asistanları",
+      "NVIDIA GPU üzerinde kurum içi model dağıtımı",
+    ],
+    docsUrl:
+      "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard",
+    source: NVIDIA_NEMOTRON_35_SRC,
   },
 
   // ------------------------------------------------------------------- Amazon
@@ -1595,7 +2040,7 @@ export const models: Model[] = [
       "Kurum içi SSS ve arama sistemleri",
       "Verinin yurt dışına çıkamayacağı kamu projeleri",
     ],
-    docsUrl: "https://huggingface.co/vngrs-ai",
+    docsUrl: "https://huggingface.co/vngrs-ai/Kumru-2B",
     source: KUMRU_SRC,
   },
   {
@@ -1629,7 +2074,7 @@ export const models: Model[] = [
       "Eğitim ve öğrenme amaçlı projeler",
       "Çevrimdışı çalışması gereken basit uygulamalar",
     ],
-    docsUrl: "https://huggingface.co/vngrs-ai",
+    docsUrl: "https://huggingface.co/vngrs-ai/Kumru-2B",
     source: KUMRU_SRC,
   },
 ];

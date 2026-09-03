@@ -7,6 +7,8 @@ export type ProviderId =
   | "meta"
   | "mistral"
   | "alibaba"
+  | "zai"
+  | "nvidia"
   | "amazon"
   | "microsoft"
   | "vngrs";

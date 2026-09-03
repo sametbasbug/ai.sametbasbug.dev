@@ -13,6 +13,7 @@ Image Image Chat Completions bedrock-mantle
 Speech Speech Invoke
 Text Text Converse
 Video Video
+Tip Whenever possible, we recommend using the bedrock-runtime endpoint for new applications. See Endpoints supported by Amazon Bedrock for details.
 Capabilities and Features
 Bedrock Features
 Features supported using bedrock-runtime endpoint
@@ -20,8 +21,8 @@ Supported
 Not Supported
 Response streaming Abuse detection Guardrails Prompt optimization Client-side tool calling
 Intelligent prompt routing Count tokens Knowledge base Structured outputs Model evaluation Prompt management Flows Agents
-Prompt caching using bedrock-runtime endpoint For more information, see Prompt caching for faster model inference .
-Prompt caching supported
+Implicit and Explicit Prompt Caching using bedrock-runtime endpoint For more information, see Prompt caching for faster model inference .
+Explicit Prompt Caching supported
 Min tokens per cache checkpoint
 Max cache checkpoints per request
 Supported TTL
@@ -33,7 +34,7 @@ Yes
 system and messages
 * Amazon Nova models support a maximum of 20K tokens for prompt caching. Prompt caching is primarily for text prompts.
 Pricing
-For pricing, please refer to the Amazon Bedrock Pricing page.
+For pricing information, see the Amazon Bedrock Pricing page.
 Programmatic Access
 Use the following model IDs and endpoint URLs to access this model programmatically. For more information about the available APIs and endpoints, see APIs supported and Endpoints supported .
 Endpoint
@@ -48,14 +49,14 @@ us.amazon.nova-2-lite-v1:0 eu.amazon.nova-2-lite-v1:0 jp.amazon.nova-2-lite-v1:0
 global.amazon.nova-2-lite-v1:0
 For example, if region is us-east-1 (N. Virginia), then the bedrock-runtime endpoint URL will be "https://bedrock-runtime.us-east-1.amazonaws.com" and for bedrock-mantle will be "https://bedrock-mantle.us-east-1.api.aws/v1".
 Service Tiers
-Amazon Bedrock offers multiple service tiers to match your workload requirements. Standard provides pay-per-token access with no commitment. Priority offers higher throughput with a time-based commitment. Flex provides lower-cost access for flexible, non-time-sensitive workloads. Reserved provides dedicated throughput with a term commitment for predictable workloads. For more information, see service tiers .
+Amazon Bedrock offers multiple service tiers to match your workload requirements. Standard provides pay-per-token access with no commitment (set "service_tier": "default" or omit the field). Priority delivers the fastest response times for a price premium (set "service_tier": "priority" ). Flex provides lower-cost access for flexible, non-time-sensitive workloads (set "service_tier": "flex" ). Reserved provides dedicated throughput with a term commitment for predictable workloads; it is set at the account level rather than per request (contact your AWS account team to enable). For more information, see service tiers .
 Standard
 Priority
 Flex
 Reserved
 Regional Availability
 Regional availability at a glance
-Bedrock offers three inference options: In-Region keeps requests within a single Region for strict compliance, Geo Cross-Region routes across Regions within a geography (US, EU, etc.) for higher throughput while respecting data residency, and Global Cross-Region routes anywhere worldwide for maximum throughput when there are no residency constraints. Refer to the Regional availability by models page for more details.
+Amazon Bedrock offers three inference options: In-Region keeps requests within a single Region for strict compliance, Geo Cross-Region routes across Regions within a geography (such as US, EU, and APAC) while respecting data residency, and Global Cross-Region routes anywhere worldwide when there are no residency constraints. Refer to the Regional availability by models page for more details.
 Region
 In-Region
 Geo
@@ -122,7 +123,7 @@ us-east-1 (N. Virginia) us-east-2 (Ohio) us-west-1 (N. California) us-west-2 (Or
 eu-central-1 (Frankfurt) eu-north-1 (Stockholm) eu-south-1 (Milan) eu-south-2 (Spain) eu-west-1 (Ireland) eu-west-2 (London) eu-west-3 (Paris) il-central-1 (Tel Aviv) me-central-1 (UAE)
 ap-east-2 (Taipei) ap-northeast-1 (Tokyo) ap-northeast-2 (Seoul) ap-south-1 (Mumbai) ap-southeast-1 (Singapore) ap-southeast-2 (Sydney) ap-southeast-3 (Jakarta) ap-southeast-4 (Melbourne) ap-southeast-5 (Malaysia) ap-southeast-6 (New Zealand) ap-southeast-7 (Thailand)
 Quotas and Limits
-Your AWS account has default quotas to maintain the performance of the service and to ensure appropriate usage of Amazon Bedrock. The default quotas assigned to an account might be updated depending on regional factors, payment history, fraudulent usage, and/or approval of a quota increase request . For more details, please refer to Quotas for Amazon Bedrock documentation and see the limits for the model.
+Your AWS account has default quotas to maintain the performance of the service and to ensure appropriate usage of Amazon Bedrock. The default quotas assigned to an account might be updated depending on regional factors, payment history, fraudulent usage, and/or approval of a quota increase request . For more information, see Quotas for Amazon Bedrock documentation and see the limits for the model.
 Sample Code
 Step 1 - AWS Account: If you have an AWS account already, skip this step. If you are new to AWS, sign up for an AWS account .
 Step 2 - API key: Go to the Amazon Bedrock console and generate a long-term API key.

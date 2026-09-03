@@ -180,17 +180,24 @@ Bu depodaki veri şu kaynaklardan derlenmiştir:
 
 | Sağlayıcı | Kaynak | Doğrulama |
 | --- | --- | --- |
-| Anthropic | `platform.claude.com/docs/en/about-claude/models/overview` | 2026-07-25 |
-| OpenAI | `developers.openai.com/api/docs/pricing` | 2026-07-25 |
-| Google | `ai.google.dev/gemini-api/docs/pricing` | 2026-07-25 |
-| xAI | `docs.x.ai/docs/pricing` | 2026-07-25 |
-| DeepSeek | `api-docs.deepseek.com/quick_start/pricing` | 2026-07-25 |
-| Mistral | `docs.mistral.ai` model kartları (model başına ayrı) | 2026-07-25 |
-| Alibaba | `alibabacloud.com/help/en/model-studio/model-pricing` | 2026-07-25 |
-| Meta | `llama.com/docs/model-cards-and-prompt-formats/llama4/` | 2026-07-25 |
-| Amazon | `docs.aws.amazon.com` Nova model kartları ve künye tablosu | 2026-07-26 |
-| Microsoft | `huggingface.co/microsoft/*` Phi model kartları | 2026-07-26 |
-| VNGRS (Kumru) | `medium.com/vngrs/kumru-llm-34d1628cfd93` | 2026-07-25 |
+| Anthropic | `platform.claude.com/docs/en/about-claude/models/overview` | 2026-09-03 |
+| Anthropic (Fable 5.1) | `platform.claude.com/docs/en/models/fable-5-1/overview` | 2026-09-03 |
+| OpenAI | `developers.openai.com/api/docs/models/*` model sayfaları | 2026-09-03 |
+| Google | `ai.google.dev/gemini-api/docs/pricing` ve model sayfaları | 2026-09-03 |
+| Google (Gemini 3.8) | `ai.google.dev` model sayfası ve `blog.google` duyurusu | 2026-09-03 |
+| xAI | `docs.x.ai/docs/pricing` | 2026-09-03 |
+| xAI (Grok 4.6) | `docs.x.ai/developers/models/grok-4.6` | 2026-09-03 |
+| DeepSeek | `api-docs.deepseek.com/quick_start/pricing` | 2026-09-03 |
+| Mistral | `docs.mistral.ai` model kartları (model başına ayrı) | 2026-09-03 |
+| Alibaba | `alibabacloud.com/help/en/model-studio/model-pricing` | 2026-09-03 |
+| Alibaba (Qwen3.8) | `alibabacloud.com/help/en/model-studio/qwen3-8-*` model sayfaları | 2026-09-03 |
+| Z.ai | `docs.z.ai` model ve fiyat sayfaları | 2026-09-03 |
+| NVIDIA | `build.nvidia.com` Nemotron model kartı | 2026-09-03 |
+| Meta | `github.com/meta-llama/llama-models` içindeki Llama 4 model kartı | 2026-09-03 |
+| Amazon (Nova 2) | `docs.aws.amazon.com` Nova 2 model kartı | 2026-09-03 |
+| Amazon (Nova 1) | `docs.aws.amazon.com` Nova künye tablosu | 2026-07-26 |
+| Microsoft | `huggingface.co/microsoft/*/raw/main/README.md` Phi model kartları | 2026-09-03 |
+| VNGRS (Kumru) | `huggingface.co/vngrs-ai/Kumru-2B/raw/main/README.md` model kartı | 2026-09-03 |
 
 **Amazon fiyatları ayrı bir yerden geliyor.** Bedrock'ın fiyat sayfası
 tarayıcıda JavaScript ile çizildiği için okunamıyor; fiyatlar AWS'nin makine
@@ -217,10 +224,12 @@ ayrıldığı anlamına gelir.
 ```bash
 npm run kaynak-kontrol              # kontrol et, rapor yaz
 node scripts/kaynak-kontrol.mjs --guncelle   # anlık görüntüleri tazele
+node scripts/kaynak-kontrol.mjs --guncelle --yalniz-yeni  # yalnız yeni kaynakları ekle
 ```
 
-Betik on kaynak adresini çeker, metinlerini `kaynak-izi/metin/` altındaki anlık
-görüntülerle karşılaştırır ve hangi sayfanın değiştiğini söyler. Anlık
+Betik model kayıtlarındaki benzersiz kaynak adreslerini çeker, metinlerini
+`kaynak-izi/metin/` altındaki anlık görüntülerle karşılaştırır ve hangi sayfanın
+değiştiğini söyler. Anlık
 görüntüler düz metin olarak depoda durduğu için `git diff kaynak-izi/metin/`
 **neyin** değiştiğini de gösterir — bu, tekrar hangi fiyatı doğrulayacağınızı
 bulmanın en hızlı yolu.
@@ -228,6 +237,11 @@ bulmanın en hızlı yolu.
 Betik fiyatı okuyup veriyle karşılaştırmaz ve bunu bilerek yapmaz: sayfa düzeni
 değiştiğinde böyle bir ayrıştırıcı sessizce yanlış cevap verirdi. Kararı insan
 verir; betik yalnızca nereye bakılacağını söyler.
+
+Yeni model eklerken eski kaynaklarda ayrıca değişiklik görünüyorsa
+`--yalniz-yeni`, yalnız daha önce kaydı olmayan adreslerin başlangıç anlık
+görüntüsünü oluşturur. Böylece incelenmemiş eski kaynak değişiklikleri yanlışlıkla
+yeni taban çizgisi olarak kabul edilmez.
 
 **Otomatik okunamayan iki kaynak var** ve betik bunları "değişmedi" saymaz,
 adıyla bildirir:

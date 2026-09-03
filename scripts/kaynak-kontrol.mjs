@@ -25,6 +25,8 @@
  * Kullanım:
  *   node scripts/kaynak-kontrol.mjs             Kontrol et, rapor yaz
  *   node scripts/kaynak-kontrol.mjs --guncelle  Anlık görüntüleri tazele
+ *   node scripts/kaynak-kontrol.mjs --guncelle --yalniz-yeni
+ *                                                Yalnız kaydı olmayan kaynakları ekle
  *
  * Çıkış kodu: değişen ya da okunamayan kaynak varsa 1, yoksa 0.
  */
@@ -135,10 +137,21 @@ function kaynaklariTopla() {
 }
 
 const guncelle = process.argv.includes("--guncelle");
+const yalnizYeni = process.argv.includes("--yalniz-yeni");
 
-const kaynaklar = kaynaklariTopla();
+if (yalnizYeni && !guncelle) {
+  throw new Error("--yalniz-yeni yalnızca --guncelle ile kullanılabilir");
+}
+
 const onceki = await oncekiDurum();
-const yeniDurum = { alindi: new Date().toISOString(), kaynaklar: {} };
+const tumKaynaklar = kaynaklariTopla();
+const kaynaklar = yalnizYeni
+  ? tumKaynaklar.filter((kaynak) => !onceki.kaynaklar?.[kaynak.url])
+  : tumKaynaklar;
+const yeniDurum = {
+  alindi: new Date().toISOString(),
+  kaynaklar: yalnizYeni ? { ...onceki.kaynaklar } : {},
+};
 const sonuclar = [];
 
 await mkdir(METIN_DIZINI, { recursive: true });
@@ -196,7 +209,9 @@ if (guncelle) {
 const genislik = 11;
 console.log(
   guncelle
-    ? "Kaynak anlık görüntüleri tazelendi.\n"
+    ? yalnizYeni
+      ? "Yeni kaynakların anlık görüntüleri eklendi.\n"
+      : "Kaynak anlık görüntüleri tazelendi.\n"
     : "Kaynak kontrolü (anlık görüntüleri yazmak için --guncelle).\n",
 );
 

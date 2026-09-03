@@ -1,75 +1,173 @@
 {
-  "alindi": "2026-07-26T13:05:07.223Z",
+  "alindi": "2026-09-03T08:01:14.407Z",
   "kaynaklar": {
+    "https://platform.claude.com/docs/en/models/fable-5-1/overview": {
+      "ozet": "ac86e0a452e674ac",
+      "karakter": 5384,
+      "okunabilir": true,
+      "dosya": "metin/platform.claude.com__docs-en-models-fable-5-1-overview.txt",
+      "verifiedAt": "2026-09-03"
+    },
     "https://platform.claude.com/docs/en/about-claude/models/overview": {
-      "ozet": "dffb4eea92a01c39",
-      "karakter": 8873,
+      "ozet": "6f2619c48b2509eb",
+      "karakter": 5143,
       "okunabilir": true,
       "dosya": "metin/platform.claude.com__docs-en-about-claude-models-overview.txt",
-      "verifiedAt": "2026-07-25"
+      "verifiedAt": "2026-09-03"
     },
-    "https://developers.openai.com/api/docs/pricing": {
-      "ozet": "917424e437b81c29",
-      "karakter": 17472,
+    "https://developers.openai.com/api/docs/models/gpt-5.6-sol": {
+      "ozet": "06105c40e5289bb0",
+      "karakter": 13618,
       "okunabilir": true,
-      "dosya": "metin/developers.openai.com__api-docs-pricing.txt",
-      "verifiedAt": "2026-07-25"
+      "dosya": "metin/developers.openai.com__api-docs-models-gpt-5-6-sol.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://developers.openai.com/api/docs/models/gpt-5.6-terra": {
+      "ozet": "f5c642f39e6dcf47",
+      "karakter": 13379,
+      "okunabilir": true,
+      "dosya": "metin/developers.openai.com__api-docs-models-gpt-5-6-terra.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://developers.openai.com/api/docs/models/gpt-5.6-luna": {
+      "ozet": "81aa77eab5e6942f",
+      "karakter": 13376,
+      "okunabilir": true,
+      "dosya": "metin/developers.openai.com__api-docs-models-gpt-5-6-luna.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://developers.openai.com/api/docs/models/gpt-5.5": {
+      "ozet": "395f6483e5274e71",
+      "karakter": 13426,
+      "okunabilir": true,
+      "dosya": "metin/developers.openai.com__api-docs-models-gpt-5-5.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://developers.openai.com/api/docs/models/gpt-5.4": {
+      "ozet": "b1d1ca611a5b224c",
+      "karakter": 13482,
+      "okunabilir": true,
+      "dosya": "metin/developers.openai.com__api-docs-models-gpt-5-4.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://developers.openai.com/api/docs/models/gpt-5.4-mini": {
+      "ozet": "66feafa161e7323e",
+      "karakter": 13379,
+      "okunabilir": true,
+      "dosya": "metin/developers.openai.com__api-docs-models-gpt-5-4-mini.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://developers.openai.com/api/docs/models/gpt-5.4-nano": {
+      "ozet": "dee48f943924ff04",
+      "karakter": 13389,
+      "okunabilir": true,
+      "dosya": "metin/developers.openai.com__api-docs-models-gpt-5-4-nano.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://developers.openai.com/api/docs/models/gpt-5.4-pro": {
+      "ozet": "592dd84bc13bd001",
+      "karakter": 13810,
+      "okunabilir": true,
+      "dosya": "metin/developers.openai.com__api-docs-models-gpt-5-4-pro.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber": {
+      "ozet": "12278feecef70dcd",
+      "karakter": 12100,
+      "okunabilir": true,
+      "dosya": "metin/blog.google__innovation-and-ai-models-and-research-gemini-models-3-8-flash-and-3-8-flash-cyber.txt",
+      "verifiedAt": "2026-09-03"
     },
     "https://ai.google.dev/gemini-api/docs/pricing": {
-      "ozet": "c1e63c2c93536e4f",
-      "karakter": 51882,
+      "ozet": "ed164a8c30193515",
+      "karakter": 57823,
       "okunabilir": true,
       "dosya": "metin/ai.google.dev__gemini-api-docs-pricing.txt",
-      "verifiedAt": "2026-07-25"
+      "verifiedAt": "2026-09-03"
+    },
+    "https://docs.x.ai/developers/models/grok-4.6": {
+      "ozet": "caa3bc4c8e84c7cf",
+      "karakter": 4033,
+      "okunabilir": true,
+      "dosya": "metin/docs.x.ai__developers-models-grok-4-6.txt",
+      "verifiedAt": "2026-09-03"
     },
     "https://docs.x.ai/docs/pricing": {
-      "ozet": "ffe36adfa1988f6c",
-      "karakter": 10211,
+      "ozet": "22e634d259a28075",
+      "karakter": 10930,
       "okunabilir": true,
       "dosya": "metin/docs.x.ai__docs-pricing.txt",
-      "verifiedAt": "2026-07-25"
+      "verifiedAt": "2026-09-03"
     },
     "https://api-docs.deepseek.com/quick_start/pricing": {
-      "ozet": "b41fbc828b71f758",
-      "karakter": 2341,
+      "ozet": "a7c6005d66bd279d",
+      "karakter": 2789,
       "okunabilir": true,
       "dosya": "metin/api-docs.deepseek.com__quick-start-pricing.txt",
-      "verifiedAt": "2026-07-25"
+      "verifiedAt": "2026-09-03"
     },
-    "https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/": {
-      "ozet": "ae88fdff5fcb371b",
-      "karakter": 40,
-      "okunabilir": false,
-      "dosya": "metin/www.llama.com__docs-model-cards-and-prompt-formats-llama4.txt",
-      "verifiedAt": "2026-07-25"
+    "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/MODEL_CARD.md": {
+      "ozet": "84d5d39b170520d0",
+      "karakter": 20525,
+      "okunabilir": true,
+      "dosya": "metin/raw.githubusercontent.com__meta-llama-llama-models-main-models-llama4-MODEL-CARD-md.txt",
+      "verifiedAt": "2026-09-03"
     },
     "https://docs.mistral.ai/models/model-cards/mistral-large-3-25-12": {
-      "ozet": "7d3925ed1c58a907",
-      "karakter": 2983,
+      "ozet": "2a5c3a95bb189344",
+      "karakter": 1686,
       "okunabilir": true,
       "dosya": "metin/docs.mistral.ai__models-model-cards-mistral-large-3-25-12.txt",
-      "verifiedAt": "2026-07-25"
+      "verifiedAt": "2026-09-03"
     },
     "https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03": {
-      "ozet": "58b5fe751ecb4fff",
-      "karakter": 2911,
+      "ozet": "8063c5a373265741",
+      "karakter": 1675,
       "okunabilir": true,
       "dosya": "metin/docs.mistral.ai__models-model-cards-mistral-small-4-0-26-03.txt",
-      "verifiedAt": "2026-07-25"
+      "verifiedAt": "2026-09-03"
+    },
+    "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max": {
+      "ozet": "ed4f2eb362721d71",
+      "karakter": 11520,
+      "okunabilir": true,
+      "dosya": "metin/www.alibabacloud.com__help-en-model-studio-qwen3-8-max.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash": {
+      "ozet": "fe89168b6eb2d298",
+      "karakter": 5801,
+      "okunabilir": true,
+      "dosya": "metin/www.alibabacloud.com__help-en-model-studio-qwen3-8-flash.txt",
+      "verifiedAt": "2026-09-03"
     },
     "https://www.alibabacloud.com/help/en/model-studio/model-pricing": {
-      "ozet": "e84f9de45e6928d9",
-      "karakter": 134919,
+      "ozet": "1043820ce9ae3fd7",
+      "karakter": 147757,
       "okunabilir": true,
       "dosya": "metin/www.alibabacloud.com__help-en-model-studio-model-pricing.txt",
-      "verifiedAt": "2026-07-25"
+      "verifiedAt": "2026-09-03"
+    },
+    "https://docs.z.ai/guides/overview/pricing": {
+      "ozet": "11eb45083e70ef66",
+      "karakter": 3041,
+      "okunabilir": true,
+      "dosya": "metin/docs.z.ai__guides-overview-pricing.txt",
+      "verifiedAt": "2026-09-03"
+    },
+    "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard": {
+      "ozet": "505a4124b9ed16a3",
+      "karakter": 51593,
+      "okunabilir": true,
+      "dosya": "metin/build.nvidia.com__nvidia-nemotron-3-5-lightning-30b-a3b-modelcard.txt",
+      "verifiedAt": "2026-09-03"
     },
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html": {
-      "ozet": "2801e570121342a1",
-      "karakter": 8786,
+      "ozet": "8747babbe91cd636",
+      "karakter": 9145,
       "okunabilir": true,
       "dosya": "metin/docs.aws.amazon.com__bedrock-latest-userguide-model-card-amazon-nova-2-lite-html.txt",
-      "verifiedAt": "2026-07-26"
+      "verifiedAt": "2026-09-03"
     },
     "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html": {
       "ozet": "845a42c3f13738a1",
@@ -78,20 +176,26 @@
       "dosya": "metin/docs.aws.amazon.com__nova-latest-userguide-what-is-nova-html.txt",
       "verifiedAt": "2026-07-26"
     },
-    "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B": {
-      "ozet": "1fd03ee08ba03ad0",
-      "karakter": 49530,
+    "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B/raw/main/README.md": {
+      "ozet": "bbaea0fdb5950908",
+      "karakter": 23802,
       "okunabilir": true,
-      "dosya": "metin/huggingface.co__microsoft-Phi-4-reasoning-vision-15B.txt",
-      "verifiedAt": "2026-07-26"
+      "dosya": "metin/huggingface.co__microsoft-Phi-4-reasoning-vision-15B-raw-main-README-md.txt",
+      "verifiedAt": "2026-09-03"
     },
-    "https://huggingface.co/microsoft/phi-4": {
-      "ozet": "721c17d981c16455",
-      "karakter": 52450,
+    "https://huggingface.co/microsoft/phi-4/raw/main/README.md": {
+      "ozet": "0845b88daf978ecc",
+      "karakter": 11699,
       "okunabilir": true,
-      "dosya": "metin/huggingface.co__microsoft-phi-4.txt",
-      "verifiedAt": "2026-07-26"
+      "dosya": "metin/huggingface.co__microsoft-phi-4-raw-main-README-md.txt",
+      "verifiedAt": "2026-09-03"
     },
-    "https://medium.com/vngrs/kumru-llm-34d1628cfd93": null
+    "https://huggingface.co/vngrs-ai/Kumru-2B/raw/main/README.md": {
+      "ozet": "1d246c818ec9fd7c",
+      "karakter": 2887,
+      "okunabilir": true,
+      "dosya": "metin/huggingface.co__vngrs-ai-Kumru-2B-raw-main-README-md.txt",
+      "verifiedAt": "2026-09-03"
+    }
   }
 }

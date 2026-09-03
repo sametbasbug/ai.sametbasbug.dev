@@ -74,6 +74,24 @@ export const providers: Provider[] = [
     accent: "#615ced",
   },
   {
+    id: "zai",
+    name: "Z.ai",
+    country: "Çin",
+    blurb:
+      "GLM ailesinin geliştiricisi. Açık ağırlıklı, uzun bağlamlı kod ve ajan modellerine odaklanır.",
+    website: "https://z.ai",
+    accent: "#2563eb",
+  },
+  {
+    id: "nvidia",
+    name: "NVIDIA",
+    country: "ABD",
+    blurb:
+      "Nemotron ailesinin geliştiricisi. NVIDIA GPU'larında verimli çalışan açık ağırlıklı ajan modelleri yayımlar.",
+    website: "https://www.nvidia.com/en-us/ai/",
+    accent: "#76b900",
+  },
+  {
     id: "amazon",
     name: "Amazon",
     country: "ABD",
