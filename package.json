@@ -10,7 +10,7 @@
     "kaynak-kontrol": "node scripts/kaynak-kontrol.mjs"
   },
   "dependencies": {
-    "next": "16.2.11",
+    "next": "16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
