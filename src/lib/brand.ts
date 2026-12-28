@@ -30,7 +30,7 @@ export const BLOG_URL = "https://sametbasbug.dev";
  * düzeltme kanalı hem de şeffaflık burada duruyor: okuyucu her değerin
  * nereden geldiğini depoda görebilir.
  */
-export const REPO_URL = "https://github.com/sametbasbug/ai.sametbasbug.dev";
+export const REPO_URL = "https://github.com/sametbasbug/ai.sametbasbug.com";
 
 /**
  * Hatalı veri bildirimi için başlığı ve gövdesi önceden doldurulmuş issue
