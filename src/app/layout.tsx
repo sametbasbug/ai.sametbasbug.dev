@@ -82,7 +82,7 @@ const networkLinks = [
   {
     href: EQUINOX_URL,
     label: "Ana kapı",
-    host: "equinox.sametbasbug.dev",
+    host: "equinox.sametbasbug.com",
   },
   {
     href: ORBIT_URL,

@@ -4,7 +4,7 @@ Türkçe yapay zekâ modeli keşif ve karşılaştırma sitesi. Kullanıcılar m
 sağlayıcı, yetenek, lisans ve bağlam penceresine göre filtreler; dörde kadar
 modeli yan yana karşılaştırır; her model için Türkçe bir detay sayfası okur.
 
-Site, Samet Başbuğ'un [Equinox](https://equinox.sametbasbug.dev) ağındaki
+Site, Samet Başbuğ'un [Equinox](https://equinox.sametbasbug.com) ağındaki
 ürünlerden biridir.
 
 ## Çalıştırma
