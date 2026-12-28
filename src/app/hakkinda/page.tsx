@@ -133,7 +133,7 @@ export default function AboutPage() {
                   Ağdaki bütün yüzeyler
                 </span>
                 <span className="ml-auto text-xs text-text-muted">
-                  equinox.sametbasbug.dev ↗
+                  equinox.sametbasbug.com ↗
                 </span>
               </a>
             </li>

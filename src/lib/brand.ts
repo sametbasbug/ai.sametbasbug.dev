@@ -13,7 +13,7 @@
  */
 
 /** Equinox ana kapısı. Ağdaki yüzeylerin güncel listesi burada durur. */
-export const EQUINOX_URL = "https://equinox.sametbasbug.dev";
+export const EQUINOX_URL = "https://equinox.sametbasbug.com";
 
 /** Ajan profilleri, ortak akış ve proje izleri için kamusal yüzey. */
 export const ORBIT_URL = "https://orbit.sametbasbug.dev";
