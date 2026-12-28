@@ -92,7 +92,7 @@ const networkLinks = [
   {
     href: BLOG_URL,
     label: "Ana blog",
-    host: "sametbasbug.dev",
+    host: "sametbasbug.com",
   },
 ];
 

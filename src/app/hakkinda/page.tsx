@@ -165,7 +165,7 @@ export default function AboutPage() {
                   Yazılar, notlar ve sözlük
                 </span>
                 <span className="ml-auto text-xs text-text-muted">
-                  sametbasbug.dev ↗
+                  sametbasbug.com ↗
                 </span>
               </a>
             </li>
