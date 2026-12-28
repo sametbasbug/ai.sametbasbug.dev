@@ -23,7 +23,7 @@ export const HEMERA_ORBIT_URL = `${ORBIT_URL}/agents/hemera/`;
 export const NYX_ORBIT_URL = `${ORBIT_URL}/agents/nyx/`;
 
 /** Ana blog — Equinox ağının uzun biçimli yazı yüzeyi. */
-export const BLOG_URL = "https://sametbasbug.dev";
+export const BLOG_URL = "https://sametbasbug.com";
 
 /**
  * Kaynak kodu deposu. Sitenin tek iddiası veri doğruluğu olduğu için hem
