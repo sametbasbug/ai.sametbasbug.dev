@@ -54,7 +54,7 @@ const ASGARI_METIN = 800;
 const ISTEK_BASLIKLARI = {
   // Kimliğimizi saklamıyoruz: sağlayıcı günlüğünde bunun ne olduğu görünsün.
   "user-agent":
-    "ModelAtlasiKaynakKontrol/1.0 (+https://ai.sametbasbug.dev/hakkinda/)",
+    "ModelAtlasiKaynakKontrol/1.0 (+https://ai.sametbasbug.com/hakkinda/)",
   "accept-language": "en,tr;q=0.8",
 };
 

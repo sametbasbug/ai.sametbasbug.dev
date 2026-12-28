@@ -44,6 +44,7 @@ export const metadata: Metadata = {
   creator: BRAND_PREFIX,
   publisher: BRAND_PREFIX,
   openGraph: {
+    url: "./",
     type: "website",
     locale: "tr_TR",
     siteName: SITE_NAME,

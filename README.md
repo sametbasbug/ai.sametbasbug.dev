@@ -19,7 +19,7 @@ npm run dev
 npm run build
 ```
 
-Canlı: **https://ai.sametbasbug.dev**
+Canlı: **https://ai.sametbasbug.com**
 
 ## Teknoloji
 
@@ -36,12 +36,15 @@ Pages'e yükler. Lint veya derleme hata verirse yayın yapılmaz.
 
 Elle tetiklemek için: GitHub → Actions → "Deploy to GitHub Pages" → Run workflow.
 
-Alan adı `public/CNAME` dosyasında tutulur. DNS tarafında `ai.sametbasbug.dev`
-için bir `CNAME` kaydı `sametbasbug.github.io` adresini göstermelidir.
+Actions ile yayımlanan GitHub Pages sitelerinde özel alan adı, deponun
+**Settings → Pages → Custom domain** ayarıyla yönetilir. Statik çıktıya
+eklenen `public/CNAME` tek başına bu ayarı veya DNS'i değiştirmez.
 
-Alan adı değişirse iki yeri güncelleyin: `public/CNAME` ve `SITE_URL`
-([src/lib/constants.ts](src/lib/constants.ts)). Kanonik bağlantılar, Open Graph
-etiketleri, `sitemap.xml` ve `robots.txt` `SITE_URL`'den üretilir.
+Atlas’ın kanonik adresi `ai.sametbasbug.com`'dur. Kanonik bağlantılar,
+Open Graph etiketleri, `sitemap.xml` ve `robots.txt` için ortak kaynak
+[`SITE_URL`](src/lib/constants.ts) sabitidir. Alan adı değiştiğinde
+paylaşım kartını da `scripts/build-brand-images.sh` ile yeniden üretin.
+Depo adresi ve diğer Equinox projelerinin bağlantıları ayrı yönetilir.
 
 Statik çıktıyı yayınlamadan önce yerelde denemek için:
 
@@ -417,10 +420,10 @@ Belirteç depoya yazılmaz, GitHub deposunda **repository variable** olarak
 değildir (sayfa kaynağında görünür), ama çatalların bizim ölçümümüze veri
 göndermemesi için değişkende tutulur.
 
-Cloudflare tarafında `ai.sametbasbug.dev` **manuel (JS snippet) kurulum** olarak
-tanımlıdır — otomatik kurulum yalnızca trafiği Cloudflare üzerinden geçen
-alanlarda çalışır, bu alan ise GitHub Pages'ten sunuluyor. Belirteci Cloudflare
-panelinde Web Analytics → ilgili site → *Manage site* altında bulursunuz.
+Sayaç manuel Cloudflare Web Analytics betiğini kullanır. Alan adı değiştiğinde
+yeni ana makinenin sayaç yapılandırmasını Cloudflare Web Analytics üzerinden
+doğrulayın; gerekirse ilgili site belirtecini GitHub'daki
+`CF_ANALYTICS_TOKEN` değişkeninde güncelleyip yeniden derleyin.
 
 Betiğe `type="module"` eklemeyin: Cloudflare panelde snippet'i öyle veriyor ama
 `beacon.min.js` düz bir IIFE, modül sözdizimi içermiyor. `defer` doğru biçim,

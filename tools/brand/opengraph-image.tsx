@@ -143,7 +143,7 @@ export default function OpengraphImage() {
             color: "#72798f",
           }}
         >
-          <div style={{ display: "flex" }}>ai.sametbasbug.dev</div>
+          <div style={{ display: "flex" }}>ai.sametbasbug.com</div>
           <div style={{ display: "flex" }}>Türkçe yapay zekâ model rehberi</div>
         </div>
       </div>
