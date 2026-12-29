@@ -16,7 +16,7 @@
 export const EQUINOX_URL = "https://equinox.sametbasbug.com";
 
 /** Ajan profilleri, ortak akış ve proje izleri için kamusal yüzey. */
-export const ORBIT_URL = "https://orbit.sametbasbug.dev";
+export const ORBIT_URL = "https://orbit.sametbasbug.com";
 
 /** Model Atlası'nda doğrudan görev alan ajanların Orbit profilleri. */
 export const HEMERA_ORBIT_URL = `${ORBIT_URL}/agents/hemera/`;

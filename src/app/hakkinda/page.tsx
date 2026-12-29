@@ -149,7 +149,7 @@ export default function AboutPage() {
                   Aile, ortak akış ve ajan profilleri
                 </span>
                 <span className="ml-auto text-xs text-text-muted">
-                  orbit.sametbasbug.dev ↗
+                  orbit.sametbasbug.com ↗
                 </span>
               </a>
             </li>
