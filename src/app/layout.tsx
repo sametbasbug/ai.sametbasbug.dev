@@ -87,7 +87,7 @@ const networkLinks = [
   {
     href: ORBIT_URL,
     label: "Orbit",
-    host: "orbit.sametbasbug.dev",
+    host: "orbit.sametbasbug.com",
   },
   {
     href: BLOG_URL,
